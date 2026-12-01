@@ -85,6 +85,12 @@
                 <img src="../assets/images/home/icon-play.png" alt="play" />
               </div>
             </a>
+            <a class="stage-video" href="/voice/videos/stage-performance-3.mp4" target="_blank">
+              <img src="../assets/images/voice/cover3.png" alt="From Script to Stage performance 3" class="stage-cover" />
+              <div class="stage-play">
+                <img src="../assets/images/home/icon-play.png" alt="play" />
+              </div>
+            </a>
           </div>
 
           <p class="stage-caption">Performed at Shenzhen Children’s Palace · Shenzhen, China</p>
