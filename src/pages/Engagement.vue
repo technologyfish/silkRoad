@@ -191,8 +191,8 @@ import hometown1 from '../assets/images/engagement/hometown-1.jpg'
 import hometown2 from '../assets/images/engagement/hometown-2.jpg'
 import summitCover from '../assets/images/engagement/summit-cover.jpg'
 
-const leftImages = [left1, left2, left3, left4]
-const rightImages = [right1, right2, right3]
+const leftImages = [left1, right3, left3, left4]
+const rightImages = [right1, right2, left2]
 </script>
 
 <style lang="scss" scoped>
@@ -205,24 +205,24 @@ const rightImages = [right1, right2, right3]
 }
 
 .page-hero {
-  padding: 18px 24px 8px;
+  padding: 36px 24px 72px;
   text-align: center;
 }
 
 .page-title {
   margin: 0 auto;
-  max-width: 980px;
+  max-width: 1100px;
   font-family: $font-serif;
-  font-size: 54px;
+  font-size: 96px;
   font-weight: 700;
   font-style: italic;
   letter-spacing: normal;
-  line-height: 1.05;
+  line-height: 1.02;
   color: #0d0a07;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 22px;
 }
 
 .title-sharing {
@@ -233,13 +233,13 @@ const rightImages = [right1, right2, right3]
 .title-block {
   display: inline-flex;
   align-items: stretch;
-  gap: 10px;
+  gap: 16px;
 }
 
 .title-marks {
   display: flex;
   flex-direction: column;
-  gap: 0; // THE / IN share one continuous green block
+  gap: 12px; // THE / IN 行距加大，背景仍连成一块
   background: #adc3bb;
 }
 
@@ -249,12 +249,12 @@ const rightImages = [right1, right2, right3]
   justify-content: flex-start; // 图1：THE / IN 左对齐
   margin: 0;
   flex: 1;
-  padding: 2px 18px 2px 10px;
+  padding: 4px 28px 4px 16px;
   background: transparent;
   font-style: italic;
   font-weight: 400; // 与 PROJECT / PUBLIC 一致：不加粗
   letter-spacing: normal;
-  line-height: 1.05;
+  line-height: 1.02;
   box-sizing: border-box;
   text-align: left;
 }
@@ -263,21 +263,21 @@ const rightImages = [right1, right2, right3]
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0;
+  gap: 12px;
 
   span {
     display: flex;
     align-items: center;
-    justify-content: flex-end; // 图2：PROJECT / PUBLIC 右对齐
+    justify-content: flex-end; // PROJECT / PUBLIC 右对齐
     flex: 1;
-    line-height: 1.05;
+    line-height: 1.02;
     letter-spacing: normal;
-    font-weight: 400; // 图3：不加粗
+    font-weight: 400; // 不加粗
   }
 }
 
 .festival-section {
-  padding: 56px 0 70px;
+  padding: 56px 0 120px;
 }
 
 .container {
@@ -321,9 +321,9 @@ const rightImages = [right1, right2, right3]
 
 .festival-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1fr;
-  gap: 14px;
-  align-items: stretch;
+  grid-template-columns: 0.82fr 1.45fr 0.82fr;
+  gap: 18px;
+  align-items: stretch; // 左右总高度与中间对齐
 }
 
 .grid-col {
@@ -331,40 +331,43 @@ const rightImages = [right1, right2, right3]
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  min-height: 0;
 }
 
 .grid-photo {
   width: 100%;
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
+  height: 0; // 让 flex 分配高度，总高贴齐中间
   object-fit: cover;
   display: block;
   border-radius: 2px;
 }
 
-.grid-col-left .grid-photo {
-  flex: 1;
+.grid-col-left,
+.grid-col-right {
+  width: 92%;
+  margin: 0 auto;
+  height: 100%;
+  align-self: stretch;
 }
 
 .grid-col-center {
   display: flex;
+  height: auto;
 }
 
 .grid-photo-center {
   width: 100%;
-  height: 100%;
-  min-height: 760px;
-  object-fit: cover;
+  height: auto;
+  min-height: 0;
+  flex: none;
+  object-fit: contain;
   object-position: top center;
-  flex: 1;
-}
-
-.grid-col-right .grid-photo {
-  flex: 1;
 }
 
 .grid-col-right .grid-photo-tall {
-  flex: 1.45;
+  flex: 1.35 1 0;
 }
 
 .festival-copy {
@@ -394,7 +397,7 @@ const rightImages = [right1, right2, right3]
 }
 
 .hometown-section {
-  padding: 30px 0 80px;
+  padding: 40px 0 120px;
 }
 
 .hometown-section .container {
@@ -474,7 +477,7 @@ const rightImages = [right1, right2, right3]
 
 .summit-section {
   background: #e2e1d9;
-  padding: 72px 24px 90px;
+  padding: 96px 24px 90px;
 }
 
 .summit-inner {
@@ -550,38 +553,39 @@ const rightImages = [right1, right2, right3]
 
 @media (max-width: 768px) {
   .page-hero {
-    padding: pxToVw(20) pxToVw(30) pxToVw(8);
+    padding: pxToVw(36) pxToVw(28) pxToVw(72);
   }
 
   .page-title {
-    font-size: pxToVw(40);
+    font-size: pxToVw(80);
+    max-width: 100%;
     letter-spacing: normal;
-    gap: pxToVw(6);
-    line-height: 1.05;
+    gap: pxToVw(20);
+    line-height: 1;
   }
 
   .title-sharing {
-    letter-spacing: 0.28em;
-    padding-right: 0.28em;
+    letter-spacing: 0.24em;
+    padding-right: 0.24em;
   }
 
   .title-block {
-    gap: pxToVw(10);
+    gap: pxToVw(14);
   }
 
   .title-marks {
-    gap: 0;
+    gap: pxToVw(14);
   }
 
   .title-mark {
-    padding: pxToVw(2) pxToVw(14) pxToVw(2) pxToVw(10);
+    padding: pxToVw(8) pxToVw(18) pxToVw(8) pxToVw(12);
     letter-spacing: normal;
     justify-content: flex-start;
     text-align: left;
   }
 
   .title-words {
-    gap: 0;
+    gap: pxToVw(14);
 
     span {
       letter-spacing: normal;
@@ -591,7 +595,7 @@ const rightImages = [right1, right2, right3]
   }
 
   .festival-section {
-    padding: pxToVw(40) 0 pxToVw(60);
+    padding: pxToVw(56) 0 pxToVw(90);
   }
 
   .container {
@@ -599,13 +603,13 @@ const rightImages = [right1, right2, right3]
   }
 
   .section-title {
-    font-size: pxToVw(34);
-    line-height: 1.05;
+    font-size: pxToVw(44);
+    line-height: 1.15;
   }
 
   .section-subtitle {
-    margin: pxToVw(8) 0 pxToVw(28);
-    font-size: pxToVw(24);
+    margin: pxToVw(12) 0 pxToVw(32);
+    font-size: pxToVw(26);
   }
 
   .festival-grid {
@@ -621,6 +625,7 @@ const rightImages = [right1, right2, right3]
   .grid-col-right {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 
   .grid-col-left .grid-photo,
@@ -631,7 +636,9 @@ const rightImages = [right1, right2, right3]
   }
 
   .grid-photo-center {
-    min-height: pxToVw(860);
+    min-height: 0;
+    height: auto;
+    object-fit: contain;
   }
 
   .festival-copy {
@@ -650,7 +657,7 @@ const rightImages = [right1, right2, right3]
   }
 
   .hometown-section {
-    padding: pxToVw(20) 0 pxToVw(60);
+    padding: pxToVw(30) 0 pxToVw(90);
   }
 
   .hometown-section .container {
@@ -692,7 +699,7 @@ const rightImages = [right1, right2, right3]
   }
 
   .summit-section {
-    padding: pxToVw(60) pxToVw(30) pxToVw(80);
+    padding: pxToVw(80) pxToVw(30) pxToVw(80);
   }
 
   .summit-title {
