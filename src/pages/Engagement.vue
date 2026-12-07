@@ -612,33 +612,58 @@ const rightImages = [right1, right2, left2]
     font-size: pxToVw(26);
   }
 
+  // 手机端也三列并排：中间主海报，左右缩略侧图
   .festival-grid {
-    grid-template-columns: 1fr;
-    gap: pxToVw(16);
+    display: grid;
+    grid-template-columns: 0.72fr 1.56fr 0.72fr;
+    gap: pxToVw(10);
+    align-items: stretch;
   }
 
   .grid-col {
-    gap: pxToVw(16);
+    display: flex;
+    flex-direction: column;
+    gap: pxToVw(8);
+    height: auto;
+    min-height: 0;
+  }
+
+  .grid-col-center {
+    order: 0;
+    width: 100%;
+    height: auto;
   }
 
   .grid-col-left,
   .grid-col-right {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    height: 100%;
+    margin: 0;
+    align-self: stretch;
   }
 
   .grid-col-left .grid-photo,
   .grid-col-right .grid-photo,
   .grid-col-right .grid-photo-tall {
-    aspect-ratio: 1 / 1;
-    flex: none;
+    width: 100%;
+    height: 0;
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .grid-col-right .grid-photo-tall {
+    flex: 1.35 1 0;
   }
 
   .grid-photo-center {
+    width: 100%;
     min-height: 0;
     height: auto;
     object-fit: contain;
+    object-position: top center;
   }
 
   .festival-copy {
