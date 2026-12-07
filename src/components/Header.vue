@@ -20,6 +20,7 @@
               <li :class="['nav-item', { active: isActive('/performance') }]"><a href="#/performance">PERFORMANCE</a></li>
               <li :class="['nav-item', { active: isActive('/listen') }]"><a href="#/listen">LISTEN</a></li>
               <li :class="['nav-item', { active: isActive('/voice') }]"><a href="#/voice">VOICES OF OUR OWN</a></li>
+              <li :class="['nav-item', { active: isActive('/engagement') }]"><a href="#/engagement">PUBLIC ENGAGEMENT</a></li>
               <li :class="['nav-item', { active: isActive('/contact') }]"><a href="#/contact">CONTACT</a></li>
             </ul>
           </nav>
@@ -38,6 +39,7 @@
           <li :class="{ active: isActive('/performance') }"><a href="#/performance" @click="closeMenu">PERFORMANCE</a></li>
           <li :class="{ active: isActive('/listen') }"><a href="#/listen" @click="closeMenu">LISTEN</a></li>
           <li :class="{ active: isActive('/voice') }"><a href="#/voice" @click="closeMenu">VOICES OF OUR OWN</a></li>
+          <li :class="{ active: isActive('/engagement') }"><a href="#/engagement" @click="closeMenu">PUBLIC ENGAGEMENT</a></li>
           <li :class="{ active: isActive('/contact') }"><a href="#/contact" @click="closeMenu">CONTACT</a></li>
         </ul>
       </nav>
@@ -113,7 +115,7 @@ function isActive(path) {
 }
 .nav-list {
   display: flex;
-  gap: 20px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -123,19 +125,20 @@ function isActive(path) {
 .nav-item {
   a {
     display: inline-block;
-    padding: 6px 12px;
+    padding: 6px 10px;
     color: $color-text-dark;
     font-weight: 600;
     font-family: $font-sans;
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
   }
 
   &.active a {
     background-color: #854529;
     color: $color-white;
     //border-radius: 4px;
-    padding: 6px 14px;
+    padding: 6px 12px;
   }
 }
 

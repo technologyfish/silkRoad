@@ -6,6 +6,7 @@ import PerformanceDetail from './pages/PerformanceDetail.vue'
 import Listen from './pages/Listen.vue'
 import ListenDetail from './pages/ListenDetail.vue'
 import Voice from './pages/Voice.vue'
+import Engagement from './pages/Engagement.vue'
 import Contact from './pages/Contact.vue'
 import PdfPreview from './pages/PdfPreview.vue'
 
@@ -18,6 +19,7 @@ function resolveView(hash) {
   if (hash.startsWith('#/listen-detail')) return ListenDetail
   if (hash.startsWith('#/pdf-preview')) return PdfPreview
   if (hash === '#/voice') return Voice
+  if (hash === '#/engagement') return Engagement
   if (hash === '#/contact') return Contact
   return Home
 }
