@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Silk Road Vue</title>
+    <script>
+      // GitHub Pages: map missing paths like /engagement -> /#/engagement
+      (function () {
+        var path = location.pathname || '/'
+        var search = location.search || ''
+        var hash = location.hash || ''
+        if (hash) {
+          location.replace('/' + search + hash)
+          return
+        }
+        var clean = path.replace(/\/+$/, '')
+        if (!clean || clean === '/') {
+          location.replace('/' + search)
+          return
+        }
+        location.replace('/#' + clean + search)
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>
