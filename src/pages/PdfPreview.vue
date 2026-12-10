@@ -20,16 +20,10 @@ import { ref, computed, onMounted } from 'vue'
 import Header from '../components/Header.vue'
 import Footer from '../components/Footer.vue'
 
-// PDFs are hosted on our own server (Aliyun, managed via BT panel) over HTTPS,
-// NOT bundled into the site (GitHub Pages). The cert is a Let's Encrypt
-// IP-address certificate, auto-renewed by acme.sh on the server.
-//
-// VPN fix: when the site itself is deployed together with a `pdfs/` folder
-// (e.g. uploaded to the same Aliyun host), prefer that same-origin copy —
-// requests then follow the same network path as the site itself, so a VPN
-// that can load the site can also load the PDFs. If the same-origin copy is
-// absent (e.g. GitHub Pages deploys), fall back to the dedicated server.
-const PDF_BASE_REMOTE = 'https://8.148.30.7/pdfs/'
+// PDFs live on Aliyun OSS in Hong Kong (public-read), not on the mainland
+// server IP. Hong Kong is reachable from both domestic networks and overseas
+// VPNs. Same-origin `pdfs/` is only used when a copy is deployed with the site.
+const PDF_BASE_REMOTE = 'https://silkroad-pdfs.oss-cn-hongkong.aliyuncs.com/pdf/'
 const PDF_BASE_LOCAL = 'pdfs/'
 
 const pdfMap = {
